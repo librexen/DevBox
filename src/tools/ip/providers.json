@@ -1,0 +1,20 @@
+{
+  "ipwhois": {
+    "name": "IPWhois",
+    "website": "https://ipwhois.io/",
+    "lookup": "https://ipwho.is/{ip}?lang=zh-CN",
+    "self": "https://ipwho.is/?lang=zh-CN"
+  },
+  "ip9": {
+    "name": "IP9",
+    "website": "https://www.ip9.com.cn/",
+    "lookup": "https://ip9.com.cn/get?ip={ip}",
+    "self": "https://ip9.com.cn/get"
+  },
+  "mir6": {
+    "name": "米人 API",
+    "website": "https://api.mir6.com/",
+    "lookup": "https://api.mir6.com/api/ip_json?ip={ip}",
+    "self": "https://api.mir6.com/api/ip_json?ip=myip"
+  }
+}

@@ -1,0 +1,270 @@
+.tool-panel.net-tool {
+  min-height: max(360px, 100%);
+  --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  grid-template-columns: minmax(0, 1fr);
+  font-variant-numeric: tabular-nums;
+}
+
+.net-tool button, .net-tool input, .net-tool select {
+  min-width: 0;
+  height: 36px;
+}
+
+.net-tool button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: 6px;
+  padding-inline: 10px;
+  white-space: nowrap;
+}
+
+.net-tool button:hover:not(:disabled) {
+  border-color: var(--accent-border);
+  color: var(--accent);
+}
+
+.net-tool button:disabled {
+  opacity: .56;
+}
+
+.net-tool button svg {
+  width: 14px;
+  height: 14px;
+}
+
+.net-tool input, .net-tool textarea {
+  font-family: var(--mono);
+}
+
+.http-tool {
+  height: 100%;
+  max-width: 1080px;
+  grid-template-rows: auto minmax(155px, 2fr) minmax(155px, 3fr);
+}
+
+.http-address, .tcp-fields {
+  display: grid;
+  gap: 8px;
+}
+
+.http-address {
+  grid-template-columns: 102px minmax(0, 1fr) 86px 36px;
+}
+
+.http-address select {
+  font-weight: 600;
+  color: var(--syntax-property);
+}
+
+.http-card, .tcp-output {
+  display: flex;
+  min-height: 0;
+  flex-direction: column;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.net-bar, .net-actions, .http-timeout, .http-status, .tcp-output > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.net-bar {
+  padding: 6px 9px;
+  gap: 3px;
+  border-bottom: 1px solid var(--border);
+}
+
+.net-spacer {
+  flex: 1;
+}
+
+.net-tool .net-bar button, .net-actions button, .http-pairs button {
+  height: 28px;
+  padding-inline: 8px;
+  border-color: transparent;
+  color: var(--muted);
+  background: transparent;
+}
+
+.net-bar button[aria-pressed="true"] {
+  background: var(--accent-bg);
+  color: var(--syntax-property);
+  font-weight: 600;
+}
+
+.net-bar small {
+  font-size: 11px;
+  color: var(--syntax-property);
+}
+
+.http-timeout, .net-actions, .http-status {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.http-timeout input {
+  width: 60px;
+  height: 26px;
+  padding: 4px;
+  text-align: center;
+  background: var(--bg);
+}
+
+.http-editor {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+  border: none;
+  background: var(--bg);
+}
+
+.http-pairs {
+  overflow: auto;
+  flex: 1;
+}
+
+.http-pairs > div {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr) 36px;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+}
+
+.http-pairs input, .http-editor textarea {
+  background: transparent;
+  border-radius: 0;
+  border-color: transparent;
+  padding-inline: 12px;
+}
+
+.http-pairs input:first-child {
+  border-right-color: var(--border);
+}
+
+.http-pairs input:focus, .http-editor textarea:focus {
+  box-shadow: inset 0 0 0 1px var(--accent-border);
+}
+
+.http-editor textarea {
+  min-height: 0;
+  flex: 1;
+  resize: none;
+}
+
+.net-actions {
+  padding: 4px 8px;
+  border-top: 1px solid var(--border);
+}
+
+.net-actions button {
+  background: var(--surface);
+  border-color: var(--border);
+}
+
+.net-empty {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+  gap: 10px;
+  color: var(--muted);
+  padding: 16px;
+  overflow-wrap: anywhere;
+}
+
+.net-empty svg {
+  opacity: .65;
+}
+
+.http-status {
+  gap: 16px;
+  padding: 9px 14px;
+}
+
+.http-status strong {
+  color: var(--syntax-number);
+  font-size: 12px;
+}
+
+.http-output {
+  margin: 0;
+  padding: 12px 14px;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: 12px/1.6 var(--mono);
+  background: var(--output-bg);
+  border-top: 1px solid var(--border);
+  flex: 1;
+}
+
+.tcp-fields {
+  grid-template-columns: minmax(0, 1fr) 92px 102px 104px;
+  align-items: end;
+}
+
+.tcp-fields label {
+  display: grid;
+  min-width: 0;
+  gap: 6px;
+  color: var(--muted);
+}
+
+.tcp-output {
+  min-height: 158px;
+  justify-content: center;
+  padding: 16px;
+}
+
+.tcp-output strong {
+  font-size: 14px;
+}
+
+.tcp-output span {
+  margin-left: auto;
+  color: var(--muted);
+}
+
+.tcp-output dl {
+  display: grid;
+  grid-template-columns: 82px minmax(0, 1fr);
+  gap: 12px;
+  border-top: 1px solid var(--border);
+  margin: 14px 0 0;
+  padding-top: 14px;
+}
+
+.tcp-output dt {
+  color: var(--muted);
+}
+
+.tcp-output dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+  font-family: var(--mono);
+}
+
+.net-tool .net-success { color: var(--syntax-string); }
+.net-tool .net-failed { color: var(--danger-text); }
+.net-spin { animation: net-spin 1s linear infinite; }
+@keyframes net-spin { to { transform: rotate(360deg); } }
+
+@media (max-width: 759px) {
+  .tcp-fields { grid-template-columns: minmax(0, 1fr) 110px; }
+  .http-address { grid-template-columns: 95px minmax(0, 1fr) 68px 36px; gap: 5px; }
+  .net-bar { padding-inline: 4px; gap: 0; }
+  .net-tool .net-bar button { padding-inline: 5px; }
+  .http-timeout { gap: 3px; }
+}

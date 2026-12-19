@@ -1,0 +1,33 @@
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>DevBox</title>
+  <path fill="#4C64D0" d="
+    M152 0 H360 C414 0 434 6 454 17
+    Q481 31 495 58 C506 78 512 98 512 152
+    V360 C512 414 506 434 495 454
+    Q481 481 454 495 C434 506 414 512 360 512
+    H152 C98 512 78 506 58 495
+    Q31 481 17 454 C6 434 0 414 0 360
+    V152 C0 98 6 78 17 58
+    Q31 31 58 17 C78 6 98 0 152 0 Z"/>
+  <defs>
+    <linearGradient id="shadow" gradientUnits="userSpaceOnUse" x1="128" y1="108" x2="154" y2="83.3">
+      <stop stop-color="#C6CCDB"/>
+      <stop offset=".45" stop-color="#E9ECF3"/>
+      <stop offset="1" stop-color="#FFF"/>
+    </linearGradient>
+    <path id="fold" fill="url(#shadow)" d="M142 108 H251 V176 H192.6 L130.9 111.05 Q135.47 108 142 108 Z"/>
+  </defs>
+  <g transform="translate(256 256) scale(1.2) translate(-256 -256)">
+    <path fill="#FFF" fill-rule="evenodd" d="
+      M142 108 H251 C344.6 108 407 167.2 407 256
+      C407 344.8 344.6 404 251 404 H142
+      Q128 404 122.85 390 L106.31 345 Q103 336 111.55 327
+      L174.25 261 Q179 256 174.25 251
+      L111.55 185 Q103 176 106.31 167 L122.85 122 Q128 108 142 108 Z
+      M192.6 176 H251 C303.8 176 339 208 339 256
+      C339 304 303.8 336 251 336 H192.6
+      L256.25 269 Q268.6 256 256.25 243 Z"/>
+    <use xlink:href="#fold"/>
+    <use xlink:href="#fold" transform="translate(0 512) scale(1 -1)"/>
+  </g>
+</svg>

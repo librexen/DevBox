@@ -1,0 +1,249 @@
+.content-area:has(.exif-tool) {
+  padding: 0;
+}
+
+.exif-tool {
+  height: 100%;
+  position: relative;
+  overflow: auto;
+  padding: 20px;
+  color: var(--muted);
+}
+
+.exif-empty,
+.exif-result {
+  max-width: 720px;
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+}
+
+.exif-empty {
+  min-height: 100%;
+  align-content: center;
+}
+
+.exif-drop {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: clamp(230px, 51vh, 330px);
+  padding: 24px 12px;
+  gap: 10px;
+  background: var(--surface);
+  border: 1px dashed var(--accent-border);
+  border-radius: 12px;
+  color: var(--muted);
+}
+
+.exif-drop:hover,
+.is-dragging .exif-drop {
+  background: var(--accent-bg);
+  border-color: var(--accent);
+}
+
+.exif-symbol {
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  margin-bottom: 6px;
+  background: var(--accent-bg);
+  color: var(--accent);
+  border-radius: 16px;
+}
+
+.exif-drop strong {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.exif-choose,
+.exif-private,
+.exif-summary,
+.exif-controls,
+.exif-result button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.exif-choose {
+  margin-top: 12px;
+  padding: 9px 15px;
+  background: #316ce0;
+  color: white;
+  border-radius: 6px;
+}
+
+.exif-private {
+  justify-content: center;
+}
+
+.exif-overlay {
+  position: sticky;
+  bottom: 12px;
+  justify-self: center;
+  padding: 10px 22px;
+  background: var(--surface);
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  border-radius: 8px;
+  pointer-events: none;
+}
+
+.exif-result {
+  gap: 12px;
+}
+
+.exif-preview {
+  width: 68px;
+  height: 60px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  margin-right: 6px;
+  overflow: hidden;
+}
+
+.exif-preview img {
+  width: 66px;
+  height: 58px;
+  object-fit: contain;
+}
+
+.exif-name {
+  min-width: 0;
+  display: grid;
+  gap: 7px;
+  margin-right: auto;
+}
+
+.exif-name strong,
+.exif-message strong {
+  font-size: 14px;
+  color: var(--text);
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.exif-result button {
+  flex-shrink: 0;
+  padding: 0 10px;
+  height: 30px;
+  border-radius: 6px;
+  justify-content: center;
+}
+
+.exif-result button svg {
+  width: 14px;
+  height: 14px;
+}
+
+.exif-result button.exif-icon {
+  width: 28px;
+  padding: 0;
+  background: transparent;
+  color: var(--muted);
+  border: 0;
+}
+
+.exif-result button:hover:not(:disabled) {
+  color: var(--accent);
+  background: var(--accent-bg);
+}
+
+.exif-controls {
+  position: sticky;
+  top: -20px;
+  background: var(--bg);
+  padding: 8px 0;
+  gap: 12px;
+}
+
+.exif-controls label {
+  flex: 1;
+  min-width: 0;
+  position: relative;
+}
+
+.exif-controls label svg {
+  position: absolute;
+  left: 10px;
+  top: 8px;
+}
+
+.exif-controls input {
+  height: 31px;
+  padding-left: 32px;
+}
+
+.exif-message {
+  display: grid;
+  text-align: center;
+  margin-top: 24px;
+  gap: 8px;
+  line-height: 1.6;
+  padding: 36px 18px;
+  background: var(--surface);
+  border-radius: 8px;
+}
+
+.exif-table {
+  width: 100%;
+  table-layout: fixed;
+  border-spacing: 0;
+  color: var(--text);
+}
+
+.exif-table caption {
+  text-align: left;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: var(--surface);
+}
+
+.exif-table th,
+.exif-table td {
+  border-bottom: 1px solid var(--border);
+  overflow-wrap: anywhere;
+  text-align: left;
+  padding: 7px 10px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.exif-table th {
+  width: 44%;
+  color: var(--muted);
+}
+
+.exif-table small {
+  font-size: 10px;
+  margin-left: 8px;
+  color: var(--muted);
+}
+
+.exif-table td:last-child {
+  width: 38px;
+  padding: 2px 5px;
+}
+
+.exif-table tr:hover {
+  background: var(--surface);
+}
+
+@media (max-width: 760px) {
+  .exif-tool { padding-inline: 14px; }
+  .exif-table small { display: block; margin-left: 0; }
+}
