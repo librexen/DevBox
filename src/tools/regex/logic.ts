@@ -9,8 +9,6 @@ export interface RegexResult {
   truncated: boolean;
 }
 
-export type RegexResponse = { value: RegexResult; error?: never } | { error: string; value?: never };
-
 export function testRegex(pattern: string, flags: string, text: string): RegexResult {
   const regex = new RegExp(pattern, flags.includes("g") ? flags : flags + "g");
   const matches: RegexMatch[] = [];

@@ -1,38 +1,24 @@
-import { copyText } from "../../shared/clipboard";
-import { useEffect, useState } from "react";
+import { tryConvert } from "../../shared/convert";
+import { useCopyFeedback } from "../../shared/clipboard";
+import { useState } from "react";
 import { ErrorText, OutputBlock } from "../../shared/ui/ToolPanel";
 import { generateUuids, maxUuidCount } from "./logic";
 
 function generateBatch(count: string) {
-  try {
-    return { count, uuids: generateUuids(Number(count)), error: "" };
-  } catch (error) {
-    return { count, uuids: [], error: error instanceof Error ? error.message : "UUID 生成失败" };
-  }
+  const { value: uuids = [], error } = tryConvert(() => generateUuids(Number(count)), "UUID 生成失败");
+  return { count, uuids, error };
 }
 
 export default function UuidTool() {
   const [batch, setBatch] = useState(() => generateBatch("1"));
   const [hyphens, setHyphens] = useState(true);
   const [uppercase, setUppercase] = useState(false);
-  const [copyStatus, setCopyStatus] = useState<"idle" | "copied" | "failed">("idle");
 
   const lines = batch.uuids.join("\n");
   const formatted = hyphens ? lines : lines.replaceAll("-", "");
   const output = uppercase ? formatted.toUpperCase() : formatted;
 
-  useEffect(() => {
-    setCopyStatus("idle");
-  }, [output]);
-
-  async function copyOutput() {
-    try {
-      await copyText(output);
-      setCopyStatus("copied");
-    } catch {
-      setCopyStatus("failed");
-    }
-  }
+  const { copy, copiedKey, failed } = useCopyFeedback(output);
 
   return (
     <section className="tool-panel generator-panel uuid-panel" aria-label="UUID 生成">
@@ -48,8 +34,8 @@ export default function UuidTool() {
           />
         </label>
         <button className="primary" onClick={() => setBatch(generateBatch(batch.count))}>重新生成</button>
-        <button disabled={!output} onClick={copyOutput}>
-          {copyStatus === "copied" ? "已复制" : "复制全部"}
+        <button disabled={!output} onClick={() => copy(output)}>
+          {copiedKey ? "已复制" : "复制全部"}
         </button>
       </div>
 
@@ -67,7 +53,7 @@ export default function UuidTool() {
         </label>
       </fieldset>
 
-      <ErrorText error={batch.error || (copyStatus === "failed" ? "复制失败，请手动复制下方的 UUID" : "")} />
+      <ErrorText error={batch.error || (failed ? "复制失败，请手动复制下方的 UUID" : "")} />
       {output && <OutputBlock value={output} />}
     </section>
   );

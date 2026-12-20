@@ -1,6 +1,7 @@
 import { invoke, isTauri } from "@tauri-apps/api/core";
 import { AlertCircle, CheckCircle2, LoaderCircle } from "lucide-react";
 import { useRef, useState, type KeyboardEvent } from "react";
+import { errorText } from "../network";
 import type { ToolViewProps } from "../types";
 import { parseAddress, providerIds, type Details, type Provider } from "./logic";
 import providers from "./providers.json";
@@ -35,7 +36,7 @@ export default function IpTool({ initialInput }: ToolViewProps) {
     try {
       result = { details: await lookup(id, target) };
     } catch (error) {
-      result = { error: error instanceof Error ? error.message : typeof error === "string" ? error : "查询失败，请稍后重试" };
+      result = { error: errorText(error, "查询失败，请稍后重试") };
     }
     if (revision.current !== version) return;
     setQuery(current => current && { ...current, results: { ...current.results, [id]: result } });

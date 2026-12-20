@@ -10,15 +10,6 @@ export type ToolCategory =
   | "media"
   | "text";
 
-export type ToolPermission =
-  | "local-only"
-  | "clipboard"
-  | "network"
-  | "file-read"
-  | "file-write"
-  | "tcp"
-  | "system";
-
 export interface ToolManifest {
   id: string;
   name: string;
@@ -26,8 +17,6 @@ export interface ToolManifest {
   category: ToolCategory;
   keywords: string[];
   icon: LucideIcon;
-  permissions: ToolPermission[];
-  supportsSelection: boolean;
   component: ComponentType<ToolViewProps>;
 }
 
@@ -39,12 +28,6 @@ export interface ToolViewProps {
 export interface SelectionMatch {
   toolId: string;
   confidence: number;
-  input: unknown;
+  input: string;
   reason: string;
-}
-
-export interface ToolMatcher {
-  id: string;
-  maxInputBytes: number;
-  match(text: string): SelectionMatch | null;
 }

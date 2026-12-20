@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { analyzeJson, expandEmbedded } from "../../../src/tools/json/analysis";
-import { formatJson, minifyJson, parseJson } from "../../../src/tools/json/logic";
+import { formatJson, isValidJson, minifyJson } from "../../../src/tools/json/logic";
 
 describe("tolerant JSON formatting", () => {
   it.each([
@@ -30,7 +30,7 @@ describe("tolerant JSON formatting", () => {
       expect(diagnostics.map(d => d.message)).toEqual([expect.stringContaining(message)]);
       expect(text.slice(diagnostics[0].from, diagnostics[0].to)).toBe(token);
     }
-    expect(parseJson(input).ok).toBe(false);
+    expect(isValidJson(input)).toBe(false);
   });
 
   it("indents later fields and counts independent errors, even on one line", () => {

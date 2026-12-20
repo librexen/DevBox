@@ -2,55 +2,27 @@ export type TimeUnit = "seconds" | "milliseconds";
 export type TimestampUnit = TimeUnit | "unknown";
 export type TimeZone = "local" | "utc";
 
-export interface TimestampParse {
-  unit: TimestampUnit;
-  date: Date;
-  seconds: number;
-  milliseconds: number;
-  local: string;
-  utc: string;
-  iso: string;
-}
-
 export function detectTimestampUnit(input: string): TimestampUnit {
   const text = input.trim();
   if (!/^-?\d+$/.test(text)) return "unknown";
   return /^-?\d{1,10}$/.test(text) ? "seconds" : "milliseconds";
 }
 
-export function parseTimestampInput(input: string, unit?: TimeUnit): TimestampParse {
+export function parseTimestampInput(input: string, unit?: TimeUnit) {
   const trimmed = input.trim();
-  if (!/^-?\d+$/.test(trimmed)) {
+  const detected = detectTimestampUnit(trimmed);
+  if (detected === "unknown") {
     const date = new Date(trimmed);
-    if (Number.isNaN(date.getTime())) {
-      throw new Error("不是合法时间戳或日期时间");
-    }
-    return buildTimestamp(date, "unknown");
+    if (Number.isNaN(date.getTime())) throw new Error("不是合法时间戳或日期时间");
+    return { date, unit: detected };
   }
 
   const value = Number(trimmed);
-  if (!Number.isSafeInteger(value)) {
-    throw new Error("时间戳超出安全整数范围");
-  }
-
-  const resolved = unit ?? detectTimestampUnit(trimmed);
-  return buildTimestamp(new Date(resolved === "seconds" ? value * 1000 : value), resolved);
-}
-
-export function buildTimestamp(date: Date, unit: TimestampUnit): TimestampParse {
-  const milliseconds = date.getTime();
-  if (Number.isNaN(milliseconds)) {
-    throw new Error("不是合法日期时间");
-  }
-  return {
-    unit,
-    date,
-    seconds: Math.floor(milliseconds / 1000),
-    milliseconds,
-    local: date.toLocaleString(),
-    utc: date.toUTCString(),
-    iso: date.toISOString()
-  };
+  if (!Number.isSafeInteger(value)) throw new Error("时间戳超出安全整数范围");
+  const resolved = unit ?? detected;
+  const date = new Date(resolved === "seconds" ? value * 1000 : value);
+  if (Number.isNaN(date.getTime())) throw new Error("不是合法日期时间");
+  return { date, unit: resolved };
 }
 
 export const timeParts = [

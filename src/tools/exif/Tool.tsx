@@ -1,4 +1,4 @@
-import { copyText } from "../../shared/clipboard";
+import { useCopyFeedback } from "../../shared/clipboard";
 import { Check, Copy, FolderOpen, ImageIcon, ImagePlus, Search, ShieldCheck, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import type { ExifField, PhotoInfo } from "./read";
@@ -14,7 +14,7 @@ function fileSize(bytes: number) {
 
 function FieldTable({ fields }: { fields: ExifField[] }) {
   const [query, setQuery] = useState("");
-  const [feedback, setFeedback] = useState("");
+  const { copy, copiedKey, failed } = useCopyFeedback(query, 1600);
   const search = query.trim().toLowerCase();
   const groups = new Map<string, ExifField[]>();
   const visible = fields.filter(({ key, label, group, value }) =>
@@ -23,21 +23,6 @@ function FieldTable({ fields }: { fields: ExifField[] }) {
   for (const field of visible) {
     if (!groups.has(field.group)) groups.set(field.group, []);
     groups.get(field.group)!.push(field);
-  }
-
-  useEffect(() => {
-    if (!feedback) return;
-    const timer = setTimeout(() => setFeedback(""), 1600);
-    return () => clearTimeout(timer);
-  }, [feedback]);
-
-  async function copy(text: string, key: string) {
-    try {
-      await copyText(text);
-      setFeedback(key);
-    } catch {
-      setFeedback("error");
-    }
   }
 
   if (!fields.length) return (
@@ -53,15 +38,15 @@ function FieldTable({ fields }: { fields: ExifField[] }) {
         <label>
           <Search size={15} />
           <input type="search" aria-label="搜索 EXIF" placeholder="搜索字段或值" value={query}
-            onChange={event => { setQuery(event.currentTarget.value); setFeedback(""); }} />
+            onChange={event => setQuery(event.currentTarget.value)} />
         </label>
         <span>{search ? visible.length + " / " : ""}{fields.length} 项</span>
         <button disabled={!visible.length}
-          onClick={() => copy(visible.map(field => field.key + ": " + field.value).join("\n"), "all")}>
-          {feedback === "all" ? <><Check />已复制</> : <><Copy />{search ? "复制结果" : "复制全部"}</>}
+          onClick={() => copy(visible.map(field => field.key + ": " + field.value).join("\n"))}>
+          {copiedKey === "all" ? <><Check />已复制</> : <><Copy />{search ? "复制结果" : "复制全部"}</>}
         </button>
       </div>
-      {feedback === "error" && <div className="error-text" role="alert">复制失败，请检查剪贴板权限。</div>}
+      {failed && <div className="error-text" role="alert">复制失败，请检查剪贴板权限。</div>}
       {!visible.length && <div className="exif-message" role="status">没有匹配的字段</div>}
       {Array.from(groups, ([group, rows]) => (
         <table key={group} className="exif-table">
@@ -74,7 +59,7 @@ function FieldTable({ fields }: { fields: ExifField[] }) {
                 <td>
                   <button className="exif-icon" aria-label={"复制" + label} title={"复制" + label}
                     onClick={() => copy(value, key)}>
-                    {feedback === key ? <Check /> : <Copy />}
+                    {copiedKey === key ? <Check /> : <Copy />}
                   </button>
                 </td>
               </tr>

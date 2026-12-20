@@ -22,7 +22,7 @@ interface ShortcutSelectionResult {
 }
 
 interface ToolSession {
-  value: unknown;
+  value?: string;
   revision: number;
 }
 
@@ -87,7 +87,7 @@ export function AppShell() {
       if (disposed) return;
       const { match, tooLong } = matchShortcut(payload.ok ? payload.text ?? "" : "");
       if (match) {
-        openTool(match.toolId, match.toolId === "json" ? formatJson(String(match.input)) : match.input);
+        openTool(match.toolId, match.toolId === "json" ? formatJson(match.input) : match.input);
       } else {
         openTool("home");
       }
@@ -104,7 +104,7 @@ export function AppShell() {
     };
   }, []);
 
-  function openTool(toolId: string, input?: unknown) {
+  function openTool(toolId: string, input?: string) {
     setShortcutNotice(undefined);
     if (getTool(toolId)) {
       setSessions(current => {
@@ -126,7 +126,7 @@ export function AppShell() {
           <strong>DevBox</strong>
           <span className="version">v{version}</span>
         </div>
-        <nav className="nav-stack sidebar-home" aria-label="主页">
+        <nav className="nav-stack" aria-label="主页">
           <button
             aria-label="首页"
             className={`nav-item ${activeId === "home" ? "active" : ""}`}

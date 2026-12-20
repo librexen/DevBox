@@ -1,4 +1,5 @@
-:root {
+:root,
+:root[data-theme="dark"] {
   --bg: #0a0a0b;
   --sidebar-bg: #070708;
   --surface: #101113;
@@ -19,6 +20,7 @@
   --syntax-keyword: #c4b5fd;
   --syntax-punctuation: #a1a1ab;
   color-scheme: dark;
+  --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
   color: var(--text);
   background: var(--bg);
@@ -67,26 +69,6 @@
   --syntax-keyword: #7c3aed;
   --syntax-punctuation: #6b7280;
   color-scheme: light;
-}
-
-:root[data-theme="dark"] {
-  --bg: #0a0a0b;
-  --sidebar-bg: #070708;
-  --surface: #101113;
-  --border: #1c1c1e;
-  --text: #e4e4e7;
-  --muted: #a1a1ab;
-  --weak: #525558;
-  --output-bg: #070708;
-  --danger-bg: rgba(255, 97, 87, 0.1);
-  --danger-border: rgba(255, 97, 87, 0.42);
-  --danger-text: #ff8c85;
-  --syntax-property: #7aa2ff;
-  --syntax-string: #6ee7b7;
-  --syntax-number: #fbbf24;
-  --syntax-keyword: #c4b5fd;
-  --syntax-punctuation: #a1a1ab;
-  color-scheme: dark;
 }
 
 * {
@@ -159,7 +141,7 @@ button:disabled {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 0 20px 0 20px;
+  padding: 0 20px;
   border-bottom: 1px solid var(--border);
 }
 
@@ -322,6 +304,9 @@ button:disabled {
   font-size: 12px;
 }
 
+input:focus,
+textarea:focus,
+select:focus,
 .search-box:focus-within {
   border-color: var(--accent-border);
   box-shadow: 0 0 0 3px var(--accent-bg);
@@ -430,14 +415,6 @@ button:disabled {
   color: var(--accent) !important;
 }
 
-.icon-button {
-  width: 30px;
-  height: 30px;
-  display: grid;
-  place-items: center;
-  padding: 0;
-}
-
 input,
 textarea,
 select {
@@ -448,13 +425,6 @@ select {
   background: var(--surface);
   color: var(--text);
   outline: 0;
-}
-
-input:focus,
-textarea:focus,
-select:focus {
-  border-color: var(--accent-border);
-  box-shadow: 0 0 0 3px var(--accent-bg);
 }
 
 select {
@@ -487,7 +457,7 @@ textarea {
   background: var(--output-bg);
   color: var(--text);
   white-space: pre-wrap;
-  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-family: var(--mono);
   font-size: 12px;
   line-height: 1.5;
 }
@@ -526,13 +496,14 @@ textarea {
   padding: 12px;
   border-radius: 8px;
   overflow-wrap: anywhere;
-  font: 13px/1.55 "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font: 13px/1.55 var(--mono);
 }
 
 .codec-field textarea::placeholder {
   color: var(--muted);
 }
 
+.timestamp-panel :is(input, select):focus-visible,
 .codec-field textarea:focus-visible {
   outline: none;
   border-color: var(--accent);
@@ -604,7 +575,7 @@ textarea {
 
 .json-editor .cm-scroller {
   overflow: auto;
-  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-family: var(--mono);
 }
 
 .json-editor .cm-content {
@@ -633,7 +604,7 @@ textarea {
   display: inline-grid;
   place-items: center;
   color: var(--muted);
-  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-family: var(--mono);
   font-size: 12px;
   line-height: 1;
 }
@@ -1086,12 +1057,7 @@ textarea {
 .timestamp-panel input {
   min-width: 0;
   height: 42px;
-  font: 16px/1.25 "SFMono-Regular", Consolas, "Liberation Mono", monospace;
-}
-
-.timestamp-panel :is(input, select):focus-visible {
-  outline: none;
-  border-color: var(--accent);
+  font: 16px/1.25 var(--mono);
 }
 
 .timestamp-input input {
@@ -1131,7 +1097,6 @@ textarea {
   color: var(--accent);
 }
 
-.result-list,
 .hash-list {
   display: grid;
   grid-template-columns: max-content minmax(0, 1fr);
@@ -1143,12 +1108,10 @@ textarea {
   background: var(--surface);
 }
 
-.result-list dt,
 .hash-list dt {
   color: var(--muted);
 }
 
-.result-list dd,
 .hash-list dd {
   min-width: 0;
   margin: 0;

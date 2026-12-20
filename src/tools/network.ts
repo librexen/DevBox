@@ -5,8 +5,8 @@ export function desktopRequest<T>(command: string, args: Record<string, unknown>
   return invoke<T>(command, args);
 }
 
-export function errorText(error: unknown) {
-  return error instanceof Error ? error.message : typeof error === "string" ? error : "操作失败，请重试";
+export function errorText(error: unknown, fallback = "操作失败，请重试") {
+  return error instanceof Error ? error.message : typeof error === "string" ? error : fallback;
 }
 
 export function elapsed(ms: number) {

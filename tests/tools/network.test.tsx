@@ -35,7 +35,11 @@ describe("HTTP 请求", () => {
     });
     expect(await screen.findByText("404 Not Found")).toBeInTheDocument();
     expect(screen.getByText("<h1>bad</h1>")).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "复制" }));
+    expect(invoke).toHaveBeenLastCalledWith("plugin:clipboard-manager|write_text", { text: "<h1>bad</h1>" });
+    expect(screen.getByRole("button", { name: "已复制" })).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "响应头" }));
+    expect(screen.getByRole("button", { name: "复制" })).toBeInTheDocument();
     expect(screen.getByText(/x-info: one x-info: two/)).toBeInTheDocument();
   });
 

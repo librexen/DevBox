@@ -89,7 +89,7 @@ describe("design specification styles", () => {
     expect(rule(".json-editor .cm-scroller")).toContain("overflow: auto");
     expect(rule(".json-editor .cm-content")).not.toContain("min-width: 100%");
     expect(rule(".json-editor .cm-line")).toContain("min-width: max-content");
-    expect(rule(":root")).toContain("--syntax-property:");
+    expect(rule(':root,\n:root[data-theme="dark"]')).toContain("--syntax-property:");
     expect(rule(":root[data-theme=\"light\"]")).toContain("--syntax-string:");
     expect(rule(":root[data-theme=\"dark\"]")).toContain("--syntax-string:");
   });

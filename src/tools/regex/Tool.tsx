@@ -1,6 +1,9 @@
 import { useEffect, useState } from "react";
 import { ErrorText, ToolPanel } from "../../shared/ui/ToolPanel";
-import type { RegexResponse } from "./logic";
+import type { Conversion } from "../../shared/convert";
+import type { RegexResult } from "./logic";
+
+type RegexResponse = Conversion<RegexResult>;
 
 export default function RegexTool() {
   const [pattern, setPattern] = useState("\\w+");

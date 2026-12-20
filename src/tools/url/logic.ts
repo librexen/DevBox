@@ -1,14 +1,3 @@
-export interface QueryRow {
-  key: string;
-  value: string;
-}
-
-export interface ParsedParams {
-  baseUrl: string;
-  rows: QueryRow[];
-  query: string;
-}
-
 export function encodeUrlComponent(input: string): string {
   return encodeURIComponent(input);
 }
@@ -17,18 +6,14 @@ export function decodeUrlComponent(input: string): string {
   return decodeURIComponent(input);
 }
 
-export function parseUrlParams(input: string): ParsedParams {
+export function hasUrlScheme(input: string) {
+  return /^[a-z][a-z\d+.-]*:\/\//i.test(input);
+}
+
+export function parseUrlParams(input: string) {
   const trimmed = input.trim();
-  let baseUrl = "";
-  let query = trimmed;
-
-  if (/^[a-z][a-z\d+.-]*:\/\//i.test(trimmed)) {
-    const url = new URL(trimmed);
-    baseUrl = `${url.origin}${url.pathname}`;
-    query = url.search;
-  }
-
+  const query = hasUrlScheme(trimmed) ? new URL(trimmed).search : trimmed;
   const params = new URLSearchParams(query);
-  const rows = Array.from(params.entries()).map(([key, value]) => ({ key, value }));
-  return { baseUrl, rows, query: params.toString() };
+  const rows = Array.from(params, ([key, value]) => ({ key, value }));
+  return { rows, query: params.toString() };
 }

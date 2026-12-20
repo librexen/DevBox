@@ -1,6 +1,5 @@
 .tool-panel.net-tool {
   min-height: max(360px, 100%);
-  --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
   grid-template-columns: minmax(0, 1fr);
   font-variant-numeric: tabular-nums;
 }

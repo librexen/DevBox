@@ -1,21 +1,11 @@
 import { analyzeJson } from "./analysis";
 
-export interface JsonResult {
-  ok: true;
-  value: unknown;
-}
-
-export interface JsonError {
-  ok: false;
-  error: string;
-}
-
-export function parseJson(input: string): JsonResult | JsonError {
+export function isValidJson(input: string): boolean {
   try {
-    const value = JSON.parse(input);
-    return { ok: true, value };
-  } catch (error) {
-    return { ok: false, error: error instanceof Error ? error.message : "JSON 解析失败" };
+    JSON.parse(input);
+    return true;
+  } catch {
+    return false;
   }
 }
 

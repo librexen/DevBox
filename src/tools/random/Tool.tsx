@@ -1,3 +1,4 @@
+import { tryConvert } from "../../shared/convert";
 import { useMemo, useState } from "react";
 import { ErrorText, OutputBlock } from "../../shared/ui/ToolPanel";
 import { generateRandomStrings } from "./logic";
@@ -19,13 +20,9 @@ export default function RandomTool() {
   const [customOnly, setCustomOnly] = useState(false);
   const [nonce, setNonce] = useState(0);
 
-  const result = useMemo(() => {
-    try {
-      const options = { length: Number(length), count: Number(count), customChars, ...(customOnly ? {} : selected) };
-      return { output: generateRandomStrings(options).join("\n"), error: "" };
-    } catch (error) {
-      return { output: "", error: error instanceof Error ? error.message : "随机字符串生成失败" };
-    }
+  const { value: output, error } = useMemo(() => {
+    const options = { length: Number(length), count: Number(count), customChars, ...(customOnly ? {} : selected) };
+    return tryConvert(() => generateRandomStrings(options).join("\n"), "随机字符串生成失败");
   }, [length, count, selected, customChars, customOnly, nonce]);
 
   return (
@@ -66,8 +63,8 @@ export default function RandomTool() {
         />
       </div>
 
-      <ErrorText error={customOnly && !customChars ? "请输入自定义字符集" : result.error} />
-      {!result.error && <OutputBlock value={result.output} />}
+      <ErrorText error={customOnly && !customChars ? "请输入自定义字符集" : error} />
+      {output !== undefined && <OutputBlock value={output} />}
     </section>
   );
 }

@@ -1,10 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
-import Base64Tool from "../../src/tools/base64/Tool";
-import HtmlEntityTool from "../../src/tools/html-entity/Tool";
-import UnicodeTool from "../../src/tools/unicode/Tool";
-import UrlCodecTool from "../../src/tools/url/UrlCodecTool";
+import { Base64Tool, HtmlEntityTool, UnicodeTool, UrlCodecTool } from "../../src/tools/codecs";
 
 describe("two-way codec editors", () => {
   it.each([

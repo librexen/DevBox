@@ -5,7 +5,7 @@ import type { ToolManifest } from "../tools/types";
 
 interface HomeDashboardProps {
   tools: ToolManifest[];
-  onOpenTool: (toolId: string, input?: unknown) => void;
+  onOpenTool: (toolId: string) => void;
 }
 
 export function HomeDashboard({ tools, onOpenTool }: HomeDashboardProps) {

@@ -2,15 +2,14 @@ import { useId, useState } from "react";
 
 type Side = "plain" | "encoded";
 
-interface CodecPanelProps {
-  initialInput?: unknown;
+export interface CodecOptions {
   encodedLabel: string;
   encode: (text: string) => string;
   decode: (text: string) => string;
   decodeError: string;
 }
 
-export function CodecPanel({ initialInput, encodedLabel, encode, decode, decodeError }: CodecPanelProps) {
+export function CodecPanel({ initialInput, encodedLabel, encode, decode, decodeError }: CodecOptions & { initialInput?: unknown }) {
   const errorId = useId();
 
   // Only convert from the last edited side. Re-encoding the other side would

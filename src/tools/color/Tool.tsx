@@ -1,33 +1,20 @@
-import { copyText } from "../../shared/clipboard";
+import { tryConvert } from "../../shared/convert";
+import { useCopyFeedback } from "../../shared/clipboard";
 import { Check, Copy, History, Trash2, X } from "lucide-react";
-import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
+import { useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import type { ToolViewProps } from "../types";
 import { convertColor, parseColor, rgbToHex } from "./logic";
 import { colorSchemes, fromPicker, historyKey, historyLimit, readHistory, toPicker, type PickerColor } from "./palette";
 import "./color.css";
 
 function CopyButton({ label, value }: { label: string; value: string }) {
-  const [status, setStatus] = useState("");
-  useEffect(() => setStatus(""), [value]);
-  useEffect(() => {
-    if (!status) return;
-    const id = setTimeout(() => setStatus(""), 1400);
-    return () => clearTimeout(id);
-  }, [status]);
-
-  async function copy() {
-    try {
-      await copyText(value);
-      setStatus("已复制");
-    } catch {
-      setStatus("复制失败");
-    }
-  }
-
-  const Icon = !status ? Copy : status === "已复制" ? Check : X;
+  const { copy, label: status, failed } = useCopyFeedback(value, 1400);
+  const Icon = failed ? X : status ? Check : Copy;
+  const title = status || "复制" + label;
   return (
-    <button className="color-copy" aria-label={status || "复制" + label} title={status || "复制" + label}
-      onClick={copy}><Icon size={13} /></button>
+    <button className="color-copy" aria-label={title} title={title} onClick={() => copy(value)}>
+      <Icon size={13} />
+    </button>
   );
 }
 
@@ -93,18 +80,14 @@ function Picker({ color, onPick }: {
 }
 
 function readInput(input: string) {
-  try {
-    return { rgb: parseColor(input), error: "" };
-  } catch (error) {
-    return { rgb: null, error: error instanceof Error ? error.message : "颜色转换失败" };
-  }
+  return tryConvert(() => parseColor(input), "颜色转换失败");
 }
 
 export default function ColorTool({ initialInput }: ToolViewProps) {
   const [history, setHistory] = useState(readHistory);
   const [input, setInput] = useState(String(initialInput ?? history[0] ?? "#336699"));
   const edited = useRef(false);
-  const { rgb: parsed, error } = readInput(input);
+  const { value: parsed, error } = readInput(input);
   const [picker, setPicker] = useState(() => toPicker(parsed ?? parseColor("#336699")));
   const { hex, rgb, hsl, alphaPercent } = convertColor(parsed ?? fromPicker(picker));
   const alpha = rgb.a < 1 ? ", " + Number(rgb.a.toFixed(3)) : "";
@@ -155,7 +138,7 @@ export default function ColorTool({ initialInput }: ToolViewProps) {
                 edited.current = true;
                 const value = event.currentTarget.value;
                 setInput(value);
-                const { rgb } = readInput(value);
+                const { value: rgb } = readInput(value);
                 if (rgb) setPicker(toPicker(rgb, picker.hue));
               }}
               onBlur={event => {

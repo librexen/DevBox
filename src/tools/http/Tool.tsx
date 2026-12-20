@@ -1,7 +1,7 @@
-import { copyText } from "../../shared/clipboard";
+import { useCopyFeedback } from "../../shared/clipboard";
 import { ArrowDownToLine, Check, Copy, Inbox, LoaderCircle, Send, Trash2, X } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
-import { formatJson } from "../json/logic";
+import { useMemo, useState } from "react";
+import { formatJson, isValidJson } from "../json/logic";
 import { desktopRequest, elapsed, errorText } from "../network";
 import type { ToolViewProps } from "../types";
 import {
@@ -39,22 +39,12 @@ function Pairs({ rows, onChange, headers }: { rows: Pair[]; onChange: (rows: Pai
 }
 
 function CopyButton({ value }: { value: string }) {
-  const [state, setState] = useState("复制");
-  useEffect(() => setState("复制"), [value]);
-  useEffect(() => {
-    if (state === "复制") return;
-    const timer = setTimeout(() => setState("复制"), 1600);
-    return () => clearTimeout(timer);
-  }, [state]);
-  async function copy() {
-    try {
-      await copyText(value);
-      setState("已复制");
-    } catch {
-      setState("复制失败");
-    }
-  }
-  return <button type="button" disabled={!value} onClick={copy}>{state === "已复制" ? <Check /> : <Copy />}{state}</button>;
+  const { copy, copiedKey, label } = useCopyFeedback(value, 1600);
+  return (
+    <button type="button" disabled={!value} onClick={() => copy(value)}>
+      {copiedKey ? <Check /> : <Copy />}{label || "复制"}
+    </button>
+  );
 }
 
 function ResponseView({ response }: { response: HttpResponse }) {
@@ -63,8 +53,7 @@ function ResponseView({ response }: { response: HttpResponse }) {
   const formatted = useMemo(() => {
     if (response.truncated || response.bytes > 256 * 1024 || !/^\s*[[{]/.test(response.body)) return;
     try {
-      JSON.parse(response.body);
-      return formatJson(response.body);
+      if (isValidJson(response.body)) return formatJson(response.body);
     } catch {
       return;
     }
