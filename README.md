@@ -8,6 +8,38 @@ DevBox 是一款常驻菜单栏或系统托盘的桌面开发工具箱，集成�
 
 在开发过程中，格式化一段 JSON、转换一个时间戳、解码一段 base64 字符串，往往只需几秒钟。可每做一步都要切换应用、翻找浏览器标签页，频繁切换工具。DevBox 的设计初衷就是减少这样的来回切换。用一个快捷键唤起工具箱，就能在同一个窗口里完成这些操作。
 
+[下载与安装](#下载与安装) · [快速上手](#快速上手) · [工具一览](#工具一览) · [数据与权限](#数据与权限) · [本地开发](#本地开发) · [构建桌面应用](#构建桌面应用) · [开源协议](#开源协议)
+
+## 下载与安装
+
+**DevBox v0.1.1** · [查看最新版本](https://github.com/librexen/DevBox/releases/latest) · [全部版本](https://github.com/librexen/DevBox/releases)
+
+| 系统 | 处理器 | 安装包 | 下载大小 |
+| --- | --- | --- | ---: |
+| macOS | Apple Silicon（M 系列） | [下载 DMG](https://github.com/librexen/DevBox/releases/download/v0.1.1/DevBox_0.1.1_aarch64.dmg) | 4.10 MB |
+| macOS | Intel | [下载 DMG](https://github.com/librexen/DevBox/releases/download/v0.1.1/DevBox_0.1.1_x64.dmg) | 4.27 MB |
+| Windows | x64 | [下载 EXE](https://github.com/librexen/DevBox/releases/download/v0.1.1/DevBox_0.1.1_x64-setup.exe) | 2.76 MB |
+| Linux | x64 | [下载 DEB](https://github.com/librexen/DevBox/releases/download/v0.1.1/DevBox_0.1.1_amd64.deb) | 4.63 MB |
+| Linux | x64 | [下载 AppImage](https://github.com/librexen/DevBox/releases/download/v0.1.1/DevBox_0.1.1_amd64.AppImage) | 82.36 MB |
+
+macOS 用户打开 DMG，将 DevBox 拖入「应用程序」。Windows 用户双击 EXE，按提示安装。需要校验下载文件时，可对照 [SHA256SUMS.txt](https://github.com/librexen/DevBox/releases/download/v0.1.1/SHA256SUMS.txt)。
+
+### Linux 用户怎么选？
+
+两种安装包提供相同的功能，任选其一即可。
+
+- **Ubuntu、Debian 等使用 APT 的系统推荐 DEB。** 安装包较小，APT 会按需下载缺少的依赖，之后也能用系统包管理器卸载。在下载目录运行 `sudo apt install ./DevBox_0.1.1_amd64.deb`。
+- **使用其他发行版，或想免安装试用，推荐 AppImage。** 它自带 WebKitGTK 等运行库，因此文件较大。下载后在文件所在目录执行以下命令。
+
+```sh
+chmod +x DevBox_0.1.1_amd64.AppImage
+./DevBox_0.1.1_amd64.AppImage
+```
+
+## 快速上手
+
+启动后，可以从侧栏直接打开工具，或在首页搜索工具名和关键词。首次从源码运行，请先完成[本地开发](#本地开发)中的环境配置。
+
 ### 选中文本，直接打开工具
 
 保持 DevBox 在后台运行，在其他应用里选中文本，按 <kbd>Option</kbd> + <kbd>D</kbd>（macOS）或 <kbd>Alt</kbd> + <kbd>D</kbd>（Windows、Linux），DevBox 会直接打开对应的工具来处理选中内容。试试选中下表第一列中的内容。
@@ -25,16 +57,10 @@ DevBox 是一款常驻菜单栏或系统托盘的桌面开发工具箱，集成�
 还可以选中三段式 JWT 查看解码结果。
 此外，如果没有读到文本、内容无法识别或选区超过 64 KiB 时，DevBox 会打开首页。**选中网络地址或 cURL 命令只会填入表单**，点击「发送」「检测连接」或「查询」后才会发起相应操作。
 
-[快速上手](#快速上手) · [工具一览](#工具一览) · [数据与权限](#数据与权限) · [本地开发](#本地开发) · [构建桌面应用](#构建桌面应用) · [开源协议](#开源协议)
-
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./docs/images/home-dark.png">
   <img src="./docs/images/home-light.png" alt="DevBox 首页，左侧为工具列表，右侧可搜索并打开 17 个工具" width="880">
 </picture>
-
-## 快速上手
-
-首次从源码运行，请先完成[本地开发](#本地开发)中的环境配置。启动后，可以从侧栏直接打开工具，或在首页搜索工具名和关键词。
 
 ## 工具一览
 
