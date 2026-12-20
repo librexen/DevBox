@@ -123,6 +123,27 @@ open src-tauri/target/release/bundle/macos/DevBox.app
 
 也可以将生成的 `DevBox.app` 拖到「应用程序」目录。当前 macOS 配置使用本地临时签名（ad hoc），本机构建无需 Apple 开发者证书。
 
+### 通过 GitHub Actions 发布
+
+推送新的 Git 标签到 GitHub 后，[发布工作流](./.github/workflows/release.yml) 会并行构建以下安装包。全部构建成功后，工作流会在 [GitHub Releases](https://github.com/librexen/DevBox/releases) 发布对应标签的版本、自动生成的更新说明和 `SHA256SUMS.txt` 校验文件。
+
+| 平台 | 架构 | 安装包 |
+| --- | --- | --- |
+| macOS | Apple Silicon、Intel | 分别提供 `.dmg` |
+| Windows | x64 | NSIS 安装程序 `.exe` |
+| Linux | x64 | `.deb`、`.AppImage` |
+
+建议使用 `v主版本.次版本.修订号` 格式的标签。例如，确认当前提交可发布后，运行下面的命令。
+
+```sh
+git tag -a v0.2.0 -m "DevBox v0.2.0"
+git push origin v0.2.0
+```
+
+对于 `v0.2.0` 或 `0.2.0` 这样的标签，工作流会将应用和安装包的版本临时设为 `0.2.0`，不会改写仓库文件。其他格式的标签也会发布，安装包沿用项目配置中的版本号。
+
+只想验证构建时，在 [Actions](https://github.com/librexen/DevBox/actions/workflows/release.yml) 选择 **Run workflow**。手动运行会保留安装包 7 天，不创建标签或 Release。
+
 ## 开源协议
 
 DevBox 采用 [MIT 许可证](./LICENSE)。
