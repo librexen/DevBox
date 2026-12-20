@@ -25,5 +25,6 @@ yarn-error.log*
 pnpm-debug.log*
 
 # OS/editor files
+/.vscode/
 .DS_Store
 */.DS_Store
