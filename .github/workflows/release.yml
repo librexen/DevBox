@@ -84,6 +84,21 @@ jobs:
           NO_STRIP: 'true'
         run: pnpm tauri build --ci --target ${{ matrix.target }} --bundles "${{ matrix.bundles }}"
 
+      - name: Verify Windows GUI subsystem
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          Add-Type -AssemblyName System.Reflection.Metadata
+          $exe = Resolve-Path "src-tauri/target/${{ matrix.target }}/release/devbox.exe"
+          $reader = [System.Reflection.PortableExecutable.PEReader]::new([IO.File]::OpenRead($exe.Path))
+          try {
+            $subsystem = $reader.PEHeaders.PEHeader.Subsystem
+            Write-Host "devbox.exe subsystem: $subsystem"
+            if ($subsystem -ne 'WindowsGui') { throw "Expected a Windows GUI executable" }
+          } finally {
+            $reader.Dispose()
+          }
+
       - name: Collect installers
         shell: bash
         working-directory: src-tauri/target/${{ matrix.target }}/release/bundle
